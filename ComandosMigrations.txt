@@ -1,0 +1,42 @@
+Instalando o pacote Global Tool para uso de migrações = dotnet tool install --global dotnet-ef --version 11.0.1 (ou mais atual)
+
+em seguida instalar tambem na raiz do projeto:
+
+
+Design
+
+dotnet add .\PastaComArquivoCsproj\Arquivo.csproj package Microsoft.EntityFrameworkCore.Design --version 11.0.1 (ou mais atual)
+
+
+Tools
+
+dotnet add .\PastaComArquivoCsproj\Arquivo.csproj package Microsoft.EntityFrameworkCore.Tools --version 11.0.1 (ou mais atual)
+
+
+
+
+Comandos Migrations
+
+
+Criando uma migração - dotnet ef migrations add PrimeiraMigracao -p .\diretorio\arquivo.csproj
+
+Gerando script SQL - dotnet ef migrations script -p .\diretorio\arquivo.csproj -o .\diretorio\NomeDoScript.SQL
+
+Aplicando o script no banco de dados - dotnet ef database update -p .\diretorio\arquivo.csproj -v
+
+
+Gerando script idempotente - dotnet ef migrations script -p .\diretorio\arquivo.csproj -o .\diretorio\NomeDoScript.SQL -i
+
+obs: Script idempotente é um script que você pode executa várias vezes e o resultado é sempre o mesmo. Não quebra na
+segunda execução e não duplica dados.
+
+
+Roolback de migrações
+
+Adicionando nova coluna a uma tabela - dotnet ef migrations add TituloDaAdicao -p .\diretorio\arquivo.csproj
+
+Atualizando o banco de dados - dotnet ef database update -p .\diretorio\arquivo.csproj
+
+Desfazendo atualização do banco de dados - dotnet ef database update TituloDaAdicao -p .\diretorio\arquivo.csproj
+
+Removendo ultima migração - dotnet ef migrations remove -p .\diretorio\arquivo.csproj

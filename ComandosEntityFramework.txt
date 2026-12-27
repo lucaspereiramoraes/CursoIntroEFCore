@@ -1,0 +1,7 @@
+Comandos Entity Framework
+
+
+
+Instalando o Entity Framework no projeto = dotnet add seuDiretorio\seuArquivo.csproj package Microsoft.EntityFrameworkCore.SqlServer --version 11.0.1 (ou mais atual)
+
+Inserindo pacote de logs - dotnet add package Microsoft.Extensions.Logging.Console --version 11.0.1 (ou mais atual)

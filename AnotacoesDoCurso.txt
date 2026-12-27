@@ -1,0 +1,72 @@
+O que é ORM - Object Realational Mapping (mapeamento objeto-relacional)
+
+-Possibilita o mapeamento das classes de um projeto com as tabelas do banco de dados
+
+
+
+Orientação a Objetos vs Modelo Relacional
+
+-Na o orientação a objetos as classes se relacionam através do conceito de herança, aonde subclasses herdam atributos
+e comportamentos de outras classes.
+-No modelo relacional o grau de relacionamento é definido através de tabelas (1:1, 1:N, N:N).
+
+
+
+O que é Entity Framework Core
+
+-Framework que desmpoenha o papel de ORM. Permite ao desenvolvedor focar nas regras de negócio,
+a camada de acesso ao banco de dados, dispensando a necessidade de escrever comandos SQL na aplicação.
+
+
+
+O que é Code First
+
+Ao invés de criar primeiro o banco de dados, o programador se concentra em criar o dimínio, criando as classes que posteriormente,
+irão se materializar em tabelas para o banco de dados. Através das classes criadas, faz-se o mapeamento através de metodos de 
+extensão (fornecidos pelo prórpio Entity Framework Core), o quais são conhecidos como Fluent API, uma das formas de fazer 
+o mapeamento. Existe também o Data Annotations, que são atributos adicionados a uma classe ou uma propriedade.
+
+
+
+O que Database First
+
+Neste processo, primeiramente é criado o banco de dados, tabelas, campos e índices.
+
+Após isso você tem duas opções:
+
+-Escrever todas as classes que representam suas entidades e relacionamentos manualmente.
+ou
+-De forma mais fácil, fazer a engenharia reversa do banco de dados sem a necessidade de escrever todo o código do zero, através
+de um processo chamado Scaffold.
+
+
+
+O que é DbContext
+
+Em poucas palavras, é definido por uma combinação dos padrões UoW (Unit-of-Work) e Repository, que contém um conjunto de métodos
+responsáveis por gravar e ler as informações do banco de dados. É a classe principal e mais importante que você terá acesso, e seu
+objetivo é simplificar a interação de sua aplicação com o banco de dados.
+
+Nele você pode:
+
+-Configurar seu modelo de dados
+-Gerenciar a conexão com o banco de dados
+-Consultar e persistir dados
+-Fazer toda a rastreabilidade de objetos
+-Materializar resultado de consultas
+-Cache de primeiro nível
+
+Além de métodos muito importantes como:
+
+-OnConfiguring: Usado para informar qual provider será utilizado e informar a string de conexão, logger, serviços customizados e outros.
+-OnModelCreating: É usado para configurar todo o modelo de dados que será posteriormente transformado em tabelas e comandos SQL's.
+-SvaChanges: Método responsável por coletar os dados que sofreram alterações e persistir no banco de dados.
+
+
+
+Migrações
+
+Um dos recursos mais importantes, no qual o programados versiona seu modelo de dados. Nesse processo, é gerado um arquivo contendo as 
+ultimas alterações que foram feitas.
+Para criar uma migração é necessáriao instalar o pacote Microsoft.EntityFrameworkCore.Design + MicrosoftEntityFrameworkCore.Tools ou
+o Global Tool Entity Framework Core

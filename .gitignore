@@ -1,0 +1,61 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.ncb
+*.aps
+*.opendb
+
+# User-specific files
+*.rsuser
+*.sln.iml
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet
+.nuget/
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+
+# .NET generated files
+*.dll
+*.exe
+*.pdb
+*.cache
+*.deps.json
+*.runtimeconfig.json
+
+# ASP.NET temporary files
+wwwroot/dist/
+ScaffoldingReadMe.txt
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Backup and temporary files
+*~
+*.tmp
+*.bak
+*.swp
+*.swo
